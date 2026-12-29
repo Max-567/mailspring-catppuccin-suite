@@ -122,8 +122,9 @@ function getAccountBadgeInfo(accountId) {
     label = "Outlook";
     palette = ACCOUNT_PALETTE[2];
   } else if (domain && domain.includes("gmail.com")) {
-    const gmailCount = allAccounts.filter((a) => (a.emailAddress || "").toLowerCase().includes("gmail.com")).length;
-    label = gmailCount > 1 ? "G-" + (localPart || "").slice(0, 4) : "Gmail";
+    const gmails = allAccounts.filter((a) => (a.emailAddress || "").toLowerCase().includes("gmail.com"));
+    const gIdx = gmails.findIndex((a) => a.id === accountId);
+    label = gmails.length > 1 ? (gIdx <= 0 ? "G-主" : "G-副" + gIdx) : "Gmail";
   } else if (domain && domain.includes("icloud.com")) {
     label = "iCloud";
     palette = ACCOUNT_PALETTE[4];
