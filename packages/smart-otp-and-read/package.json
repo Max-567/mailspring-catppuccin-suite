@@ -1,0 +1,14 @@
+{
+  "name": "smart-otp-and-read",
+  "displayName": "Smart OTP & Mark All Read",
+  "version": "1.0.1",
+  "main": "./lib/main",
+  "windowTypes": {
+    "default": true
+  },
+  "description": "One-click OTP code copy banner & Mark All Read toolbar button.",
+  "engines": {
+    "mailspring": "*"
+  },
+  "private": true
+}

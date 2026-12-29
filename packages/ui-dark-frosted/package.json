@@ -1,0 +1,11 @@
+{
+  "name": "ui-dark-frosted",
+  "displayName": "Dark Frosted Glass (\u6697\u9ed1\u78e8\u7802)",
+  "theme": "ui",
+  "version": "1.0.0",
+  "description": "Sleek dark frosted glass theme with Inbox/Unread/Sent/Spam only.",
+  "engines": {
+    "mailspring": "*"
+  },
+  "private": true
+}

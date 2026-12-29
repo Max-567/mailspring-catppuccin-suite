@@ -1,0 +1,242 @@
+
+/* ===== 1. 极简布局保留（只留 Inbox/未读/已发送/垃圾邮件，无杂项文件夹/无参与者栏/无多余顶栏图标） ===== */
+.nav-rail .nav-rail-section:first-child > *:not(:first-child),
+.nav-rail .nav-rail-section:first-child .nav-rail-item:not(:first-child) {
+  display: none !important;
+}
+
+.account-sidebar .outline-view [role="tree"] > *:nth-child(3),
+.account-sidebar .outline-view [role="tree"] > *:nth-child(5),
+.account-sidebar .outline-view [role="tree"] > *:nth-child(7),
+.account-sidebar .outline-view [role="tree"] > *:nth-child(8) {
+  display: none !important;
+}
+
+.account-sidebar .outline-view ~ .outline-view {
+  display: none !important;
+}
+
+.mode-toggle,
+.column-MessageListSidebar,
+[data-column="2"] .column-MessageListSidebar,
+.message-list-sidebar {
+  display: none !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  max-width: 0 !important;
+  flex: 0 0 0px !important;
+}
+
+/* 右侧邮件顶栏只保留「🌐 翻译中文」 */
+.toolbar-MessageList .btn-toolbar,
+.toolbar-MessageList .button-dropdown,
+.toolbar-MessageList .toolbar-menu-control {
+  display: none !important;
+}
+.toolbar-MessageList .smart-translate-btn-wrap {
+  order: -100 !important;
+  margin-right: auto !important;
+  margin-left: 8px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+}
+.toolbar-MessageList .smart-translate-btn-wrap .btn-toolbar {
+  display: inline-flex !important;
+}
+
+/* 点开邮件时，中间列表自动切换为 385px 三行放大卡片模式（图一 <-> 图二） */
+body.has-open-thread .column-ThreadList,
+body.has-open-thread [data-column="1"].flexbox-handle-horizontal,
+body.has-open-thread .flexbox-handle-horizontal + .column-ThreadList {
+  width: 385px !important;
+  min-width: 360px !important;
+  max-width: 400px !important;
+  flex: 0 0 385px !important;
+}
+
+/* ===== 2. Catppuccin Mocha 暗黑磨砂玻璃配色 ===== */
+body,
+.sheet-container,
+.sheet {
+  background: radial-gradient(circle at 15% 12%, #2b2744 0%, #1e1e2e 42%, #11111b 100%) !important;
+  color: #cdd6f4 !important;
+}
+
+/* 顶部工具栏：Catppuccin Mantle 磨砂 */
+.sheet-toolbar-container,
+.sheet-toolbar {
+  background: rgba(24, 24, 37, 0.82) !important;
+  backdrop-filter: blur(20px) saturate(145%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(145%) !important;
+  border-bottom: 1px solid rgba(205, 214, 244, 0.08) !important;
+}
+
+/* 最左竖栏：Catppuccin Crust 磨砂 */
+.nav-rail {
+  background: rgba(17, 17, 27, 0.88) !important;
+  backdrop-filter: blur(22px) !important;
+  border-right: 1px solid rgba(205, 214, 244, 0.06) !important;
+}
+
+/* 左侧邮箱栏：Catppuccin Mantle 半透明玻璃 */
+.account-sidebar {
+  background: rgba(24, 24, 37, 0.72) !important;
+  backdrop-filter: blur(24px) saturate(135%) !important;
+  border-right: 1px solid rgba(205, 214, 244, 0.08) !important;
+  padding-top: 8px !important;
+}
+
+.account-sidebar .heading {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.05em !important;
+  color: #9399b2 !important;
+  padding: 10px 14px 5px 14px !important;
+}
+
+.account-sidebar .outline-view .item {
+  margin: 3px 9px !important;
+  padding: 6px 11px !important;
+  border-radius: 10px !important;
+  color: #bac2de !important;
+  border: 1px solid transparent !important;
+  transition: all 0.14s ease !important;
+}
+
+.account-sidebar .outline-view .item:hover {
+  background: rgba(205, 214, 244, 0.06) !important;
+  color: #cdd6f4 !important;
+}
+
+.account-sidebar .outline-view .item.selected {
+  background: linear-gradient(135deg, rgba(203, 166, 247, 0.24), rgba(137, 180, 250, 0.16)) !important;
+  border: 1px solid rgba(203, 166, 247, 0.42) !important;
+  box-shadow: 0 2px 12px rgba(203, 166, 247, 0.16) !important;
+  color: #f5e0dc !important;
+  font-weight: 600 !important;
+}
+
+.account-sidebar .outline-view .item.selected .icon img.content-mask {
+  background-color: #cba6f7 !important;
+}
+
+/* 搜索框：Catppuccin Surface0 磨砂胶囊 */
+.thread-search-bar .tokenizing-field {
+  background: rgba(49, 50, 68, 0.58) !important;
+  border: 1px solid rgba(205, 214, 244, 0.1) !important;
+  border-radius: 999px !important;
+  padding-left: 10px !important;
+}
+
+.thread-search-bar .tokenizing-field:focus-within {
+  background: rgba(49, 50, 68, 0.85) !important;
+  border-color: rgba(203, 166, 247, 0.65) !important;
+  box-shadow: 0 0 0 3px rgba(203, 166, 247, 0.18) !important;
+}
+
+/* 中间邮件列表：Catppuccin Base 磨砂 */
+.thread-list,
+.thread-list .scroll-region-content {
+  background: rgba(30, 30, 46, 0.6) !important;
+}
+
+.thread-list {
+  border-right: 1px solid rgba(205, 214, 244, 0.08) !important;
+}
+
+.thread-list .list-item {
+  background: transparent !important;
+  border-bottom: 1px solid rgba(205, 214, 244, 0.05) !important;
+  transition: background-color 0.12s ease !important;
+}
+
+.thread-list .list-item:hover {
+  background: rgba(205, 214, 244, 0.05) !important;
+}
+
+.thread-list .list-item.selected,
+.thread-list .list-item.focused {
+  background: linear-gradient(90deg, rgba(203, 166, 247, 0.22), rgba(137, 180, 250, 0.1)) !important;
+  border-left: 3px solid #cba6f7 !important;
+}
+
+.thread-list .list-item .participants {
+  color: #cdd6f4 !important;
+}
+
+.thread-list .list-item .subject {
+  color: #bac2de !important;
+}
+
+.thread-list .list-item .snippet,
+.thread-list .list-item .timestamp {
+  color: #7f849c !important;
+}
+
+.thread-list .list-item.unread .participants,
+.thread-list .list-item.unread .subject {
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+/* 右侧邮件阅读区：Catppuccin Crust + Surface 玻璃卡片 */
+#message-list,
+.column-MessageList {
+  background: rgba(17, 17, 27, 0.72) !important;
+}
+
+#message-list .message-subject-wrap {
+  color: #cdd6f4 !important;
+}
+
+#message-list .message-item-wrap .message-item-white-wrap {
+  background: rgba(30, 30, 46, 0.85) !important;
+  backdrop-filter: blur(18px) !important;
+  border: 1px solid rgba(205, 214, 244, 0.1) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.36) !important;
+}
+
+::-webkit-scrollbar {
+  width: 6px !important;
+  height: 6px !important;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(205, 214, 244, 0.16) !important;
+  border-radius: 99px !important;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(203, 166, 247, 0.38) !important;
+}
+
+/* 让列表中的验证码胶囊永远浮在最顶层，绝不被右侧的「归档/删除」渐隐遮罩挡住 */
+.smart-otp-pill {
+  position: relative !important;
+  z-index: 50 !important;
+  pointer-events: auto !important;
+}
+
+/* 缩小右侧悬停「归档/删除」的遮罩范围，只盖住最右边时间，且顺手做成暗黑磨砂样式 */
+.thread-list .list-item .thread-list-quick-actions,
+.thread-list .list-item .list-row-quick-actions {
+  pointer-events: none !important;
+  background: transparent !important;
+}
+.thread-list .list-item .thread-list-quick-actions .inner,
+.thread-list .list-item .list-row-quick-actions .inner {
+  pointer-events: auto !important;
+  background: linear-gradient(90deg, transparent 0%, rgba(24, 24, 37, 0.92) 22%, rgba(24, 24, 37, 0.98) 100%) !important;
+  padding-left: 14px !important;
+}
+.thread-list .list-item .thread-list-quick-actions .btn,
+.thread-list .list-item .list-row-quick-actions .btn {
+  background: rgba(49, 50, 68, 0.85) !important;
+  border: 1px solid rgba(205, 214, 244, 0.16) !important;
+  border-radius: 6px !important;
+  margin-left: 4px !important;
+}
+.thread-list .list-item .thread-list-quick-actions .btn:hover,
+.thread-list .list-item .list-row-quick-actions .btn:hover {
+  background: rgba(203, 166, 247, 0.28) !important;
+  border-color: rgba(203, 166, 247, 0.5) !important;
+}
