@@ -831,9 +831,25 @@ function handleSidebarEmptyClick(e) {
   if (!target || !target.closest) return;
   const inSidebar = target.closest(".account-sidebar, .column-RootSidebar, .nav-rail");
   if (!inSidebar) return;
-  if (target.closest(".item, .heading, button, a, input, .add-item-button, .collapse-button, .nav-rail-item")) {
+
+  // 点到展开/折叠小三角、设置按钮或输入框时不干预
+  if (target.closest(".disclosure-triangle, .heading, button, a, input, .add-item-button, .collapse-button, .nav-rail-item")) {
     return;
   }
+
+  // 点到「收件箱」或当前已选中的文件夹项 -> 收起右侧打开的邮件回到图一
+  const clickedItem = target.closest(".item");
+  if (clickedItem) {
+    const isSelected = clickedItem.classList.contains("selected");
+    const txt = (clickedItem.textContent || "").trim();
+    const isInbox = txt.startsWith("收件箱") || txt.toLowerCase().startsWith("inbox");
+    if (isSelected || isInbox) {
+      setTimeout(collapseOpenEmail, 30);
+    }
+    return;
+  }
+
+  // 点到左侧空白区域 -> 直接收起右侧打开的邮件
   collapseOpenEmail();
 }
 
