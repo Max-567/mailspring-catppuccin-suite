@@ -873,7 +873,31 @@ function syncOpenThreadClass() {
   setTimeout(() => window.dispatchEvent(new Event("resize")), 20);
 }
 
+
+// ===== 高亮系统托盘图标（解决 Windows 暗色托盘下原版灰色图标看不清的问题） =====
+let _unsubBrightTray = null;
+function applyBrightTrayIcon() {
+  try {
+    const path = require("path");
+    const { ipcRenderer } = require("electron");
+    const BadgeStore = MailspringExports.BadgeStore;
+    const unread = (BadgeStore && BadgeStore.total && BadgeStore.total()) || 0;
+    const unreadStr = unread > 0 ? String(unread) : "";
+    const iconName = unread > 0 ? "tray-unread.ico" : "tray-bright.ico";
+    const iconPath = path.join(__dirname, "..", "assets", iconName);
+    ipcRenderer.send("update-system-tray", iconPath, unreadStr);
+  } catch (err) {
+    console.error("Bright tray icon error:", err);
+  }
+}
+function scheduleBrightTrayIcon() {
+  setTimeout(applyBrightTrayIcon, 80);
+  setTimeout(applyBrightTrayIcon, 400);
+}
+
 exports.activate = function activate() {
+  scheduleBrightTrayIcon();
+  if (MailspringExports.BadgeStore) { _unsubBrightTray = MailspringExports.BadgeStore.listen(scheduleBrightTrayIcon); }
   _pluginStartSec = Math.floor(Date.now() / 1000);
   syncOpenThreadClass();
   _unsubOpenClass = FocusedContentStore.listen(syncOpenThreadClass);
@@ -895,6 +919,7 @@ exports.activate = function activate() {
 exports.serialize = function serialize() {};
 
 exports.deactivate = function deactivate() {
+  if (_unsubBrightTray) { _unsubBrightTray(); _unsubBrightTray = null; }
   if (_unsubOpenClass) { _unsubOpenClass(); _unsubOpenClass = null; }
   if (_unsubAutoOtp) { _unsubAutoOtp(); _unsubAutoOtp = null; }
   document.body.classList.remove("has-open-thread");
