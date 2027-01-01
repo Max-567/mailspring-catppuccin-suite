@@ -71,7 +71,7 @@ if (Test-Path $cfgPath) {
         "link-tracking", "main-calendar", "mcp-server", "message-view-on-github",
         "nylas-private-salesforce", "open-tracking", "participant-profile",
         "personal-level-indicators", "phishing-detection", "send-reminders",
-        "thread-sharing", "thread-snooze", "views"
+        "system-tray", "thread-sharing", "thread-snooze", "views"
     )
     $core | Add-Member -NotePropertyName 'disabledPackages' -NotePropertyValue $disabled -Force
 

@@ -898,6 +898,9 @@ function scheduleBrightTrayIcon() {
 exports.activate = function activate() {
   scheduleBrightTrayIcon();
   if (MailspringExports.BadgeStore) { _unsubBrightTray = MailspringExports.BadgeStore.listen(scheduleBrightTrayIcon); }
+  window.addEventListener("blur", scheduleBrightTrayIcon);
+  window.addEventListener("focus", scheduleBrightTrayIcon);
+  document.addEventListener("visibilitychange", scheduleBrightTrayIcon);
   _pluginStartSec = Math.floor(Date.now() / 1000);
   syncOpenThreadClass();
   _unsubOpenClass = FocusedContentStore.listen(syncOpenThreadClass);
@@ -920,6 +923,9 @@ exports.serialize = function serialize() {};
 
 exports.deactivate = function deactivate() {
   if (_unsubBrightTray) { _unsubBrightTray(); _unsubBrightTray = null; }
+  window.removeEventListener("blur", scheduleBrightTrayIcon);
+  window.removeEventListener("focus", scheduleBrightTrayIcon);
+  document.removeEventListener("visibilitychange", scheduleBrightTrayIcon);
   if (_unsubOpenClass) { _unsubOpenClass(); _unsubOpenClass = null; }
   if (_unsubAutoOtp) { _unsubAutoOtp(); _unsubAutoOtp = null; }
   document.body.classList.remove("has-open-thread");
